@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>AI Health Predictor</h2>
+
+<form method="POST" action="/predict">
+Glucose <input name="glucose"><br>
+BP <input name="bp"><br>
+Skin <input name="skin"><br>
+Insulin <input name="insulin"><br>
+BMI <input name="bmi"><br>
+DPF <input name="dpf"><br>
+Age <input name="age"><br>
+<button>Predict</button>
+</form>
+
+{% if result %}
+<h3>Risk: {{result}}%</h3>
+
+<form method="POST" action="/report">
+<input type="hidden" name="result" value="{{result}}">
+<button>Download Report</button>
+</form>
+{% endif %}
+
+</body>
+</html>
