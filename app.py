@@ -4,7 +4,7 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph
 
 app = Flask(__name__)
 
-model = joblib.load("models/diabetes.pkl")
+model = joblib.load("diabetes.pkl")
 
 @app.route("/")
 def home():
